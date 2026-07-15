@@ -63,13 +63,29 @@ public class EmployeeController
 		
 	}
 	
-	/*@RequestMapping("/update")
+	@RequestMapping("/update")
 	public ModelAndView updateEmployee(Employee employee) {
 		//resolving Request
-		}*/
-		/*Generating Response*/
+		
+		service.modifyEmployee(employee);
+		
+		
+//		Generating Response
+				
+		return displayAllEmployees();
+		
+	}
 
-	
+     @RequestMapping("/delete-by-id")
+	public ModelAndView deleteEmployeeDetails(int id) {
+		
+		//Resolving request
+		service.deleteEmployeeById(id);
+		
+//		Generating Response
+		
+		return displayAllEmployees();
+	}
 	
 	
 }

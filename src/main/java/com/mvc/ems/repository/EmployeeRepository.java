@@ -52,5 +52,31 @@ public class EmployeeRepository {
 		 return employee; 
 		
 	}
+	public void updateEmployee(Employee employee) {
+		Session session = sf.openSession();
+		Transaction tran = session.getTransaction();
+		tran.begin();
+		
+		session.update(employee);
+		
+		tran.commit();
+		session.close();
+		
+	}
+
+
+
+	public void removeEmployeeById(int id) {
+		
+		Session session = sf.openSession();
+		Employee employee = session.get(Employee.class, id);
+		Transaction tran = session.getTransaction();
+		tran.begin();
+		
+		session.delete(employee);
+		
+		tran.commit();
+		session.close();
+	}
 
 }

@@ -45,5 +45,15 @@ public class EmployeeService {
 		}
 	
 	}
+	public void modifyEmployee(Employee employee) {
+		repository.updateEmployee(employee);
+		
+	}
+
+
+	public void deleteEmployeeById(int id) {
+		repository.removeEmployeeById(id);
+		
+	}
 
 }
